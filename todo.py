@@ -62,12 +62,10 @@ def create():
         
         task_data={
             "task":data["task"],
-            "task1":data["task1"]
         }
         result=tasks_collection.insert_one(task_data)
 
-        return(
-            jsonify({
+        return(jsonify({
                 "message":"Document created successfully.",
                 "inserted_id": str(result.inserted_id),
             })
