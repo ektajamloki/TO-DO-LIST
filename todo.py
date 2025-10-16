@@ -135,17 +135,19 @@ def delete():
                 "error": "Invalid MongoDB ID format."
                 })
         
-        result = tasks_collection.delete_one({"id":object_id})
+        result = tasks_collection.delete_one({"_id":object_id})
 
         if result.deleted_count == 0:
             return jsonify({
                 "message": f"No document found with _id: {task_id}"
                 })
         
-        return jsonify({
+        return (jsonify({
                 "message": "Document deleted successfully.",
                 "deleted_count": result.deleted_count,
             })
+        )
+    
     except Exception as e:
         print(f"Error in /delete: {e}")
         return jsonify({
